@@ -2,7 +2,7 @@
 mod.id = "cave_fog_stabilizer"
 mod.name = "Cave Fog Stabilizer"
 mod.group = "me.pajic"
-mod.version = "2.0.0"
+mod.version = "2.0.1"
 mod.description = "Prevents time of day from affecting cave fog color"
 mod.authors = "pajic"
 mod.contributors = ""

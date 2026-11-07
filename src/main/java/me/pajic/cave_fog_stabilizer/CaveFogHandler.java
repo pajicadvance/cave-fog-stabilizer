@@ -81,11 +81,7 @@ public class CaveFogHandler {
 
 	private static boolean shouldStabilize(ClientLevel level, BlockPos cameraPos) {
 		if (!CFS.CONFIG.stabilizeCaveFog.get() || !level.dimensionType().hasSkyLight()) return false;
-		return isCaveBiome(level.getBiome(cameraPos)) || isUnderground(level, cameraPos);
-	}
-
-	public static boolean isUnderground(ClientLevel level, BlockPos cameraPos) {
-		return cameraPos.getY() < level.getSeaLevel() && level.getBrightness(LightLayer.SKY, cameraPos) == 0;
+		return level.getBrightness(LightLayer.SKY, cameraPos) == 0 && (isCaveBiome(level.getBiome(cameraPos)) || cameraPos.getY() < level.getSeaLevel());
 	}
 
 	public static boolean isCaveBiome(Holder<Biome> biome) {
