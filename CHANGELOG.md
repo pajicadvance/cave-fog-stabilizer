@@ -1,1 +1,1 @@
-- Fixed an issue that caused fog stabilization to trigger in cave biome parts which aren't underground.
+- Added Fabric 26.4 version.

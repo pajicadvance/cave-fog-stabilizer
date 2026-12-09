@@ -18,13 +18,16 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
 import java.lang.ref.WeakReference;
+
+//? if >26.3 {
+import net.minecraft.core.QuartPos;
+//?}
 
 //? if >=1.21.11 {
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
@@ -92,7 +95,6 @@ public class CaveFogHandler {
 	private static void sampleStabilizedFogColor(ClientLevel level, Vec3 pos, Vector3f fogColor, Vector3f nightVisionFogColor) {
 		float standardBrightness = CFS.CONFIG.standardCaveFogBrightness.get() / 100.0F;
 		float customBrightness = CFS.CONFIG.customCaveFogBrightness.get() / 100.0F;
-		BiomeManager biomeManager = level.getBiomeManager();
 		Vector3f biomeFogColor = new Vector3f();
 		float totalWeight = 0.0F;
 
@@ -116,7 +118,11 @@ public class CaveFogHandler {
 					float weightZ = Mth.lerp(deltaZ, GAUSSIAN_KERNEL[z + 1], GAUSSIAN_KERNEL[z]);
 					if (weightZ <= 0.0F) continue;
 					float weight = weightX * weightY * weightZ;
-					Holder<Biome> biome = biomeManager.getNoiseBiomeAtQuart(baseX - 2 + x, baseY - 2 + y, baseZ - 2 + z);
+					//? if >26.3 {
+					Holder<Biome> biome = level.getBiome(QuartPos.toBlock(baseX - 2 + x) + 2, QuartPos.toBlock(baseY - 2 + y) + 2, QuartPos.toBlock(baseZ - 2 + z) + 2);
+					//?} else {
+					/*Holder<Biome> biome = level.getBiomeManager().getNoiseBiomeAtQuart(baseX - 2 + x, baseY - 2 + y, baseZ - 2 + z);
+					*///?}
 					if (getCustomFogColor(level, biome, biomeFogColor)) {
 						float maxChannel = biomeFogColor.get(biomeFogColor.maxComponent());
 						fogColor.fma(customBrightness * weight, biomeFogColor);
